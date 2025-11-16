@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tarefas</title>
+    <style>
+        body {
+            background: #f2f2f2;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 40px;
+        }
+        .box {
+            background: white;
+            max-width: 400px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #0003;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        button {
+            margin-top: 10px;
+            width: 100%;
+            padding: 10px;
+            border: none;
+            background: #222;
+            color: white;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+        ul {
+            text-align: left;
+            padding: 0;
+            margin-top: 20px;
+        }
+        li {
+            background: #eee;
+            padding: 8px;
+            margin-bottom: 6px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .del {
+            color: red;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h2>📝 Lista de Tarefas</h2>
+
+<div class="box">
+    <input id="tarefa" placeholder="Digite uma tarefa">
+    <button onclick="add()">Adicionar</button>
+
+    <ul id="lista"></ul>
+</div>
+
+<script>
+function add() {
+    let texto = document.getElementById("tarefa").value;
+    if (!texto) return;
+
+    let li = document.createElement("li");
+    li.innerHTML = `${texto} <span class="del" onclick="this.parentNode.remove()">X</span>`;
+
+    document.getElementById("lista").appendChild(li);
+    document.getElementById("tarefa").value = "";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronômetro</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            text-align: center;
+            padding: 40px;
+        }
+        .box {
+            background: #fff;
+            padding: 20px;
+            max-width: 350px;
+            margin: auto;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #0002;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            background: #222;
+            color: white;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>⏳ Cronômetro</h2>
+
+<div class="box">
+    <h1 id="display">00:00:00</h1>
+
+    <button onclick="start()">Iniciar</button>
+    <button onclick="pause()">Pausar</button>
+    <button onclick="reset()">Zerar</button>
+</div>
+
+<script>
+let segundos = 0;
+let timer = null;
+
+function formatar(seg) {
+    let h = Math.floor(seg / 3600);
+    let m = Math.floor((seg % 3600) / 60);
+    let s = seg % 60;
+
+    return `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+}
+
+function start() {
+    if (timer) return;
+    timer = setInterval(() => {
+        segundos++;
+        document.getElementById("display").innerText = formatar(segundos);
+    }, 1000);
+}
+
+function pause() {
+    clearInterval(timer);
+    timer = null;
+}
+
+function reset() {
+    pause();
+    segundos = 0;
+    document.getElementById("display").innerText = "00:00:00";
+}
+</script>
+
+</body>
+</html>

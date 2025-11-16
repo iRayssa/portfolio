@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>Contato</title>
+</head>
+<body>
+
+<header>
+    <h1>Contato</h1>
+</header>
+
+<nav>
+    <a href="index.html">Início</a>
+    <a href="about.html">Sobre mim</a>
+    <a href="projects.html">Projetos</a>
+    <a href="contact.html">Contato</a>
+</nav>
+
+<div class="container contact-section">
+    <h2>Fale comigo 😊</h2>
+
+    <form action="https://formsubmit.co/raahtopolski037@gmail.com" method="POST">
+        
+        <input type="hidden" name="_next" value="http://localhost:5500/contact.html">
+        <input type="hidden" name="_captcha" value="false">
+
+        <label>Nome</label>
+        <input type="text" name="nome" required>
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Mensagem</label>
+        <textarea name="mensagem" rows="5" required></textarea>
+
+        <button type="submit">Enviar Mensagem</button>
+    </form>
+</div>
+
+<footer>Desenvolvido por Rayssa © 2025</footer>
+
+</body>
+</html>

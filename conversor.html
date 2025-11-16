@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Temperaturas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        .box {
+            background: white;
+            max-width: 400px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #0002;
+        }
+        input, select, button {
+            padding: 10px;
+            width: 100%;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background: #222;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h2>🌡️ Conversor de Temperaturas</h2>
+
+<div class="box">
+    <input type="number" id="valor" placeholder="Digite a temperatura">
+
+    <select id="tipo">
+        <option value="cf">Celsius → Fahrenheit</option>
+        <option value="fc">Fahrenheit → Celsius</option>
+        <option value="ck">Celsius → Kelvin</option>
+        <option value="kc">Kelvin → Celsius</option>
+    </select>
+
+    <button onclick="converter()">Converter</button>
+
+    <h3 id="resultado"></h3>
+</div>
+
+<script>
+function converter() {
+    let valor = parseFloat(document.getElementById("valor").value);
+    let tipo = document.getElementById("tipo").value;
+    let res = 0;
+
+    if (tipo === "cf") res = (valor * 9/5) + 32;
+    if (tipo === "fc") res = (valor - 32) * 5/9;
+    if (tipo === "ck") res = valor + 273.15;
+    if (tipo === "kc") res = valor - 273.15;
+
+    document.getElementById("resultado").innerHTML = "Resultado: " + res.toFixed(2);
+}
+</script>
+
+</body>
+</html>

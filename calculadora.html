@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Básica</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f5f5f5;
+            margin: 0;
+        }
+
+        header {
+            background-color: #6C63FF;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .subtitulo {
+            margin-top: -10px;
+            color: #e3e3ff;
+            font-size: 16px;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .calc-box {
+            background: white;
+            padding: 30px;
+            width: 320px;
+            border-radius: 15px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        #resultado {
+            width: 100%;
+            height: 50px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+            font-size: 24px;
+            text-align: right;
+            padding: 10px;
+        }
+
+        /* GRID ORGANIZADO */
+        .botoes {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .btn {
+            background-color: #6C63FF;
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 10px;
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #5a55dd;
+        }
+
+        /* Botão limpar */
+        .clear {
+            background-color: #ff3838;
+            grid-column: span 4;
+        }
+
+        .clear:hover {
+            background-color: #d92828;
+        }
+
+        /* Botão voltar */
+        .voltar-box {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .btn-ver {
+            display: inline-block;
+            background-color: #6C63FF;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-ver:hover {
+            background-color: #5348e5;
+        }
+    </style>
+
+</head>
+<body>
+
+    <header>
+        Calculadora Básica
+        <p class="subtitulo">Operações simples: soma, subtração, multiplicação e divisão.</p>
+    </header>
+
+    <div class="container">
+        <div class="calc-box">
+
+            <input type="text" id="resultado" disabled>
+
+            <div class="botoes">
+                <button class="btn" onclick="insert('7')">7</button>
+                <button class="btn" onclick="insert('8')">8</button>
+                <button class="btn" onclick="insert('9')">9</button>
+                <button class="btn" onclick="insert('/')">/</button>
+
+                <button class="btn" onclick="insert('4')">4</button>
+                <button class="btn" onclick="insert('5')">5</button>
+                <button class="btn" onclick="insert('6')">6</button>
+                <button class="btn" onclick="insert('*')">*</button>
+
+                <button class="btn" onclick="insert('1')">1</button>
+                <button class="btn" onclick="insert('2')">2</button>
+                <button class="btn" onclick="insert('3')">3</button>
+                <button class="btn" onclick="insert('-')">-</button>
+
+                <button class="btn" onclick="insert('0')">0</button>
+                <button class="btn" onclick="insert('.')">.</button>
+                <button class="btn" onclick="calcular()">=</button>
+                <button class="btn" onclick="insert('+')">+</button>
+
+                <button class="btn clear" onclick="limpar()">C</button>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="voltar-box">
+        <a href="../projects.html" class="btn-ver">Voltar aos Projetos</a>
+    </div>
+
+    <script>
+        function insert(num) {
+            document.getElementById("resultado").value += num;
+        }
+
+        function limpar() {
+            document.getElementById("resultado").value = "";
+        }
+
+        function calcular() {
+            let expressao = document.getElementById("resultado").value;
+            if (expressao) {
+                document.getElementById("resultado").value = eval(expressao);
+            }
+        }
+    </script>
+
+</body>
+</html>
